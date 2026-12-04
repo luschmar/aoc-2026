@@ -11,6 +11,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.time.LocalDate;
@@ -35,8 +36,8 @@ public class AocFileProvider implements ArgumentsProvider, AnnotationConsumer<Ao
     private String loadExpected(AocInputMapping aocInputMapping) {
         if(aocInputMapping.expected().endsWith("cache")){
             try {
-                return Files.readString(Paths.get(getClass().getResource(aocInputMapping.expected()).toURI()), Charset.forName("utf-8"));
-            }catch (RuntimeException | URISyntaxException | IOException re){
+                return Files.readString(Paths.get(getClass().getResource(aocInputMapping.expected()).toURI()), StandardCharsets.UTF_8);
+            }catch (RuntimeException | URISyntaxException | IOException _){
                 return aocInputMapping.expected();
             }
         }
